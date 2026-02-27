@@ -1,0 +1,3 @@
+com/demo/fabric/chaincode/CertificateContract.class
+com/demo/fabric/chaincode/Certificate.class
+com/demo/fabric/chaincode/CertificateContract$VerificationResult.class

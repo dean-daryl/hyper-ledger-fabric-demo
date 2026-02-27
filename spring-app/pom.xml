@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+           http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>3.2.0</version>
+  </parent>
+
+  <groupId>com.demo.fabric</groupId>
+  <artifactId>fabric-spring-app</artifactId>
+  <version>1.0.0</version>
+  <name>Fabric Certificate API</name>
+  <description>Spring Boot REST API for the Fabric Certificate blockchain</description>
+
+  <properties>
+    <java.version>17</java.version>
+    <protobuf.version>4.28.2</protobuf.version>
+  </properties>
+
+  <dependencies>
+
+    <!-- Spring Boot Web — gives us REST API support -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-web</artifactId>
+    </dependency>
+
+    <!--
+      Hyperledger Fabric Gateway SDK (Java)
+      This is the MODERN way to connect a Java app to Fabric (v2.4+).
+      It replaces the older fabric-sdk-java library.
+      It communicates with Fabric peers over gRPC.
+    -->
+    <dependency>
+      <groupId>org.hyperledger.fabric</groupId>
+      <artifactId>fabric-gateway</artifactId>
+      <version>1.7.0</version>
+    </dependency>
+
+    <!--
+      gRPC Netty — the underlying transport used by the Fabric Gateway SDK.
+      Required explicitly because Spring Boot doesn't pull it in automatically.
+    -->
+    <dependency>
+      <groupId>io.grpc</groupId>
+      <artifactId>grpc-netty-shaded</artifactId>
+      <version>1.67.1</version>
+    </dependency>
+
+    <!-- fabric-gateway 1.7.0 uses protobuf-bom 4.28.2 internally.
+         Spring Boot 3.2.0 BOM defaults to 3.24.0 which is missing
+         RuntimeVersion$RuntimeDomain — must override to 4.28.2 -->
+    <dependency>
+      <groupId>com.google.protobuf</groupId>
+      <artifactId>protobuf-java</artifactId>
+      <version>4.28.2</version>
+    </dependency>
+
+    <!-- Testing -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+      </plugin>
+    </plugins>
+  </build>
+
+</project>

@@ -1,0 +1,29 @@
+server:
+  port: 8082
+
+# ─── Fabric Connection Settings ────────────────────────────────────────────
+# These tell the Spring Boot app how to connect to the Fabric network.
+# After running start-network.sh, the test-network generates crypto material
+# in the path below. Adjust the base path if needed.
+fabric:
+  # The peer this app connects to
+  # Org1 peer is on port 7051, Org2 is 9051, Org3 is 11051
+  peer:
+    endpoint: "localhost:7051"
+    hostname: "peer0.org1.example.com"
+
+  # MSP ID of the identity used to sign transactions
+  # Org1 = UniversityA (change to Org2MSP or Org3MSP to connect as a different org)
+  org:
+    mspid: "Org1MSP"
+
+  # Path to the test-network's generated crypto materials
+  # This folder is created by start-network.sh
+  crypto:
+    path: "/Users/darylmurenzi/Downloads/fabric-demo-project/fabric-samples/test-network/organizations"
+
+# ─── Logging ────────────────────────────────────────────────────────────────
+logging:
+  level:
+    com.demo.fabric: DEBUG
+    org.hyperledger.fabric: INFO

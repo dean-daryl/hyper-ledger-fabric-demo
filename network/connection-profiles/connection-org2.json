@@ -1,0 +1,37 @@
+{
+  "name": "test-network-org2",
+  "version": "1.0.0",
+  "client": {
+    "organization": "Org2",
+    "connection": { "timeout": { "peer": { "endorser": "300" } } }
+  },
+  "organizations": {
+    "Org2": {
+      "mspid": "Org2MSP",
+      "peers": ["peer0.org2.example.com"],
+      "certificateAuthorities": ["ca.org2.example.com"]
+    }
+  },
+  "peers": {
+    "peer0.org2.example.com": {
+      "url": "grpcs://localhost:9051",
+      "tlsCACerts": {
+        "pem": "LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNIakNDQWNXZ0F3SUJBZ0lVWUlNd0RHaVorR3R4ZmpsYWtvRlVsMk5Vb3Jnd0NnWUlLb1pJemowRUF3SXcKYkRFTE1Ba0dBMVVFQmhNQ1ZVc3hFakFRQmdOVkJBZ1RDVWhoYlhCemFHbHlaVEVRTUE0R0ExVUVCeE1IU0hWeQpjMnhsZVRFWk1CY0dBMVVFQ2hNUWIzSm5NaTVsZUdGdGNHeGxMbU52YlRFY01Cb0dBMVVFQXhNVFkyRXViM0puCk1pNWxlR0Z0Y0d4bExtTnZiVEFlRncweU5qQXlNalV3TnpFd01EQmFGdzAwTVRBeU1qRXdOekV3TURCYU1Hd3gKQ3pBSkJnTlZCQVlUQWxWTE1SSXdFQVlEVlFRSUV3bElZVzF3YzJocGNtVXhFREFPQmdOVkJBY1RCMGgxY25OcwpaWGt4R1RBWEJnTlZCQW9URUc5eVp6SXVaWGhoYlhCc1pTNWpiMjB4SERBYUJnTlZCQU1URTJOaExtOXlaekl1ClpYaGhiWEJzWlM1amIyMHdXVEFUQmdjcWhrak9QUUlCQmdncWhrak9QUU1CQndOQ0FBUUhtN09wdUZwVmkyL1EKTU9adEdyWGJBNy9ITnoyL1pKUmdKaGY3RURydEZVbUpXdDR2L3VHci9lYy9kb3lieVd4NUM4UWwyZ0VScGFVYwpkeTVoS3U5VW8wVXdRekFPQmdOVkhROEJBZjhFQkFNQ0FRWXdFZ1lEVlIwVEFRSC9CQWd3QmdFQi93SUJBVEFkCkJnTlZIUTRFRmdRVWM2SkxkZ2VsNXZ3b0N1U1lMY2xJN0F0K0gvb3dDZ1lJS29aSXpqMEVBd0lEUndBd1JBSWcKRFYraXpTRVl1NFo2TVF2SmxRaFkreCtmZ25pM2UzdUFhdXlveSswcjZBUUNJQndhVmZUTWVtTkZKK285U1pUUwplNHh2OWRqN1VBRGNMZnd6bzdQVVlXaWEKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo="
+      },
+      "grpcOptions": {
+        "ssl-target-name-override": "peer0.org2.example.com",
+        "hostnameOverride": "peer0.org2.example.com"
+      }
+    }
+  },
+  "certificateAuthorities": {
+    "ca.org2.example.com": {
+      "url": "https://localhost:8054",
+      "caName": "ca-org2",
+      "tlsCACerts": {
+        "pem": ["LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUNIakNDQWNXZ0F3SUJBZ0lVWUlNd0RHaVorR3R4ZmpsYWtvRlVsMk5Vb3Jnd0NnWUlLb1pJemowRUF3SXcKYkRFTE1Ba0dBMVVFQmhNQ1ZVc3hFakFRQmdOVkJBZ1RDVWhoYlhCemFHbHlaVEVRTUE0R0ExVUVCeE1IU0hWeQpjMnhsZVRFWk1CY0dBMVVFQ2hNUWIzSm5NaTVsZUdGdGNHeGxMbU52YlRFY01Cb0dBMVVFQXhNVFkyRXViM0puCk1pNWxlR0Z0Y0d4bExtTnZiVEFlRncweU5qQXlNalV3TnpFd01EQmFGdzAwTVRBeU1qRXdOekV3TURCYU1Hd3gKQ3pBSkJnTlZCQVlUQWxWTE1SSXdFQVlEVlFRSUV3bElZVzF3YzJocGNtVXhFREFPQmdOVkJBY1RCMGgxY25OcwpaWGt4R1RBWEJnTlZCQW9URUc5eVp6SXVaWGhoYlhCc1pTNWpiMjB4SERBYUJnTlZCQU1URTJOaExtOXlaekl1ClpYaGhiWEJzWlM1amIyMHdXVEFUQmdjcWhrak9QUUlCQmdncWhrak9QUU1CQndOQ0FBUUhtN09wdUZwVmkyL1EKTU9adEdyWGJBNy9ITnoyL1pKUmdKaGY3RURydEZVbUpXdDR2L3VHci9lYy9kb3lieVd4NUM4UWwyZ0VScGFVYwpkeTVoS3U5VW8wVXdRekFPQmdOVkhROEJBZjhFQkFNQ0FRWXdFZ1lEVlIwVEFRSC9CQWd3QmdFQi93SUJBVEFkCkJnTlZIUTRFRmdRVWM2SkxkZ2VsNXZ3b0N1U1lMY2xJN0F0K0gvb3dDZ1lJS29aSXpqMEVBd0lEUndBd1JBSWcKRFYraXpTRVl1NFo2TVF2SmxRaFkreCtmZ25pM2UzdUFhdXlveSswcjZBUUNJQndhVmZUTWVtTkZKK285U1pUUwplNHh2OWRqN1VBRGNMZnd6bzdQVVlXaWEKLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo="]
+      },
+      "registrar": [{ "enrollId": "admin", "enrollSecret": "adminpw" }]
+    }
+  }
+}
